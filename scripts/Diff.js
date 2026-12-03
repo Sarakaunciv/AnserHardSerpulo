@@ -26,8 +26,28 @@ diffErad.waveTimeMultiplier = 0.04;
 
 // All campain sector
 const campaignSectors = [97, 223, 166, 213, 164, 165, 86, 173, 170, 143, 219, 65, 75, 142, 169, 64, 204, 98, 145, 85, 271, 228, 41, 217, 266, 214, 95, 221, 99, 23];
-const attackSectors = [0, 6, 13, 16, 19, 20, 24, 27, 30, 47, 55, 66, 67, 69, 76, 92, 94, 111, 116, 127, 133, 161, 162, 176, 180, 185, 191, 192, 197, 200, 207, 225, 230, 240, 242, 243, 244, 245, 246, 247, 248, 254, 259, 263, 265];
-const attackEradSectors = [24, 30, 54, 55, 67, 162, 191, 254, 263, 264, 242, 243, 244, 245, 246, 247];
+const attackSectors = [0, 6, 13, 16, 19, 20, 24, 27, 30, 47, 55, 66, 67, 69, 76, 92, 94, 111, 116, 127, 133, 161, 162, 176, 180, 185, 191, 192, 197, 200, 207, 225, 230, 240, 242, 243, 244, 245, 246, 247, 248, 254, 259, 263, 265, 54, 264];
+// const attackEradSectors = [24, 30, 54, 55, 67, 162, 191, 254, 263, 264, 242, 243, 244, 245, 246, 247];
+
+function setSectorIcon(sector)
+{
+	if (sector.threat >= 1.0)
+	{
+		sector.info.icon = "status-boss-ui";
+	}
+	else if (sector.threat >= 0.75)
+	{
+		sector.info.icon = "status-melting-ui";
+	}
+	else if (sector.threat >= 0.5)
+	{
+		sector.info.icon = "status-shocked-ui";
+	}
+	else if (sector.threat >= 0.25)
+	{
+		sector.info.icon = "status-electrified-ui";
+	}
+}
 
 function setEnemyBase()
 {
@@ -41,17 +61,9 @@ function setEnemyBase()
 				let sector = Planets.serpulo.sectors.get(i);
 				if (sector != null)
 				{
-					if (attackSectors.includes(i) || attackEradSectors.includes(i))
+					if (attackSectors.includes(i))
 					{
-						sector.threat = 0.75;
-						if (attackEradSectors.includes(i))
-						{
-							sector.info.icon = "status-melting-ui";
-						}
-						else
-						{
-							sector.info.icon = "status-shocked-ui";
-						}
+						setSectorIcon(sector);
 					}
 					else
 					{
@@ -71,16 +83,9 @@ function setEnemyBase()
 				let sector = Planets.serpulo.sectors.get(i);
 				if (sector != null)
 				{
-					if (attackSectors.includes(i) || attackEradSectors.includes(i))
+					if (attackSectors.includes(i))
 					{
-						if (attackEradSectors.includes(i))
-						{
-							sector.info.icon = "status-melting-ui";
-						}
-						else
-						{
-							sector.info.icon = "status-shocked-ui";
-						}
+						setSectorIcon(sector);
 					}
 				}
 			}
